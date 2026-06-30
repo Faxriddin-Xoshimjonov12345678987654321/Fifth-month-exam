@@ -3,6 +3,9 @@ from django.urls import path
 from . import views
 
 
+
 urlpatterns = [
-    path('author', views.author_page)
+    path('authors/', views.author_page),
+    path('records/', views.record_page),
+
 ]

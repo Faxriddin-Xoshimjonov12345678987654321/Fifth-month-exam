@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yozuvlar sahifasi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(255,255,255,0.5);
+            padding-bottom: 2px;
+        }
+
+        nav a:hover {
+            border-bottom-color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            margin-bottom: 20px;
+            color: #ffffff;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            box-sizing: border-box;
+            line-height: 1.6;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .card h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+        }
+
+        .card .meta {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .card .matn {
+            white-space: pre-wrap;
+        }
+
+        .empty-msg {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Yozuvlar sahifasi</h1>
+    <nav>
+       
+        <a href="/authors/">Mualliflar</a>
+    </nav>
+
+    {% if records %}
+        {% for record in records %}
+            <div class="card">
+                <h2>{{ forloop.counter }}. Sarlavha: {{ record.title }}</h2>
+                <div class="meta">
+                    Muallif: {{ record.author }} |
+                    Yaratilgan sana va vaqt: {{ record.created_at|date:"d.m.Y H:i" }}
+                </div>
+                <p class="matn">Matn: {{ record.content }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty-msg">Yozuvlar ro'yxati hali shakllantirilmadi</p>
+    {% endif %}
+
+</body>
+</html>
